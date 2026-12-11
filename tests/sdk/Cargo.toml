@@ -1,0 +1,17 @@
+[package]
+name = "slintth-sdk-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+slint-interpreter = { path = "../../build/sdk/slint-interpreter", default-features = false, features = ["std", "compat-1-18"] }
+i-slint-backend-testing = "=1.18.1"
+spin_on = "0.1"
+tempfile = "3"
+
+[patch.crates-io]
+i-slint-compiler = { path = "../../build/sdk/i-slint-compiler" }
+
+[profile.dev]
+debug = 0

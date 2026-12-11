@@ -1,0 +1,1127 @@
+# SlintTh 1.18.1 · ~/.config/SlintTh/config.toml · UTF-8
+# Применяется при следующем запуске. Активны только настройки для всех виджетов.
+# Цвета записываются как #RRGGBB или #RRGGBBAA (альфа в конце).
+# Закомментированные значения — примеры. Встроенная палитра также использует градиенты
+# и вычисляемые оттенки. Включение цветовой строки заменяет соответствующую кисть однотонной.
+mode = "auto"  # auto — GSettings в Linux; light — светлая; dark — тёмная.
+
+[global]
+radius = 10  # Скругление рамок, 0…256 логических пикселей.
+border-width = 1  # Толщина обводки, 0…8 px.
+cursor-width = 1  # Ширина текстового курсора, 1…6 px (настройка окна).
+font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+font-size = 16  # Базовый размер шрифта, 6…64 логических px.
+font-weight = 400  # Насыщенность, 100…1000; 400 — обычный, 700 — жирный.
+font-italic = false  # Курсив подписей и полей ввода: true или false.
+letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+slider-track-thickness = 4  # Толщина дорожки слайдера, 1…12 px.
+switch-slide = false  # Плавный ход кружка при переключении; время и кривая задаются через Switch.animate-x.
+switch-thumb-inset = 4  # Отступ кружка от края переключателя, 0…8 px.
+spinner-stroke-width = 3  # Толщина линии кругового индикатора, 1…8 px.
+thumb-size = 12  # Диаметр кружка Slider и Switch в покое, 6…16 px.
+thumb-hover-growth = 0  # Прибавка к диаметру при наведении, 0…4 px.
+thumb-press-width = 0  # Прибавка к ширине при нажатии, −6…6 px. Ноль сохраняет ширину в покое.
+thumb-press-height = 0  # Прибавка к высоте при нажатии, −6…6 px. Итог по каждой оси ограничен 4…20 px.
+animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+
+[light.global]
+background = "#faf9f6"  # Фон окна.
+foreground = "#202328"  # Основной текст.
+# alternate-background = "#f0f0f0"  # Чередующийся фон строки.
+# alternate-foreground = "#000000E6"  # Текст на чередующемся фоне.
+control-background = "#f2efea"  # Фон элемента управления.
+control-foreground = "#202328"  # Подпись элемента управления.
+accent-background = "#315fa2"  # Акцентная заливка.
+accent-foreground = "#ffffff"  # Текст и значки поверх акцента.
+# selection-background = "#0078D4"  # Фон выделения текста.
+# selection-foreground = "#FFFFFF"  # Выделенный текст.
+border = "#30364266"  # Общая граница.
+# secondary-accent-background = "#315fa2"  # Вторичный акцент при наведении.
+# tertiary-accent-background = "#315fa2"  # Акцент при нажатии.
+# accent-disabled = "#00000038"  # Недоступный акцент.
+# accent-control-border = "#00000066"  # Контур акцентного элемента.
+# control-border = "#00000029"  # Контур обычного элемента.
+# text-accent-foreground-secondary = "#FFFFFFB3"  # Вторичная подпись на акценте.
+# text-accent-foreground-disabled = "#FFFFFF"  # Недоступная подпись на акценте.
+# text-secondary = "#00000099"  # Вторичный текст.
+# text-tertiary = "#00000073"  # Третичный текст.
+# text-disabled = "#0000005E"  # Недоступный текст.
+# text-control-border = "#00000073"  # Рамка текстового поля.
+# control-secondary = "#F9F9F980"  # Вторичный фон элемента.
+# control-tertiary = "#F9F9F94D"  # Фон нажатого элемента.
+# control-disabled = "#F9F9F94D"  # Фон недоступного элемента.
+# control-alt-secondary = "#00000005"  # Альтернативная вторичная заливка.
+# control-alt-tertiary = "#0000000F"  # Альтернативная третичная заливка.
+# control-alt-quaternary = "#00000017"  # Альтернативная заливка при нажатии.
+# control-alt-disabled = "#00000000"  # Альтернативная недоступная заливка.
+# control-strong-stroke = "#00000099"  # Контрастный штрих.
+# control-strong-stroke-disabled = "#00000038"  # Контрастный штрих недоступного элемента.
+# control-solid = "#FFFFFF"  # Непрозрачная заливка.
+# circle-border = "#00000029"  # Обводка кружка.
+# control-input-active = "#FFFFFF"  # Фон активного поля ввода.
+# focus-stroke-inner = "#FFFFFF"  # Внутренняя обводка фокуса.
+# focus-stroke-outer = "#000000E6"  # Внешняя обводка фокуса.
+# control-background-stroke-flyout = "#0000000F"  # Граница всплывающей панели.
+# sub-title-secondary = "#0000000A"  # Вторичная заливка заголовка.
+# sub-title-tertiary = "#00000005"  # Третичная заливка заголовка.
+# shadow = "#00000024"  # Тень.
+# subtle = "#0000000A"  # Ненавязчивая заливка.
+# subtle-secondary = "#0000000A"  # Вторичная ненавязчивая заливка.
+# subtle-tertiary = "#00000005"  # Третичная ненавязчивая заливка.
+# divider = "#00000014"  # Разделитель.
+# layer-on-mica-base-alt = "#FFFFFFB3"  # Основной слой поверхности.
+# layer-on-mica-base-alt-secondary = "#0000000A"  # Вторичный слой поверхности.
+# card-stroke = "#0000000F"  # Контур карточки.
+# state = "#000000"  # Основной слой состояния.
+# state-secondary = "#ffffff"  # Вторичный слой состояния.
+
+[dark.global]
+background = "#17191e"  # Фон окна.
+foreground = "#eaeef4"  # Основной текст.
+# alternate-background = "#2C2C2C"  # Чередующийся фон строки.
+# alternate-foreground = "#FFFFFF"  # Текст на чередующемся фоне.
+control-background = "#292d35"  # Фон элемента управления.
+control-foreground = "#eaeef4"  # Подпись элемента управления.
+accent-background = "#9ac2ff"  # Акцентная заливка.
+accent-foreground = "#15263b"  # Текст и значки поверх акцента.
+# selection-background = "#0078D4"  # Фон выделения текста.
+# selection-foreground = "#000000"  # Выделенный текст.
+border = "#c6d0dd66"  # Общая граница.
+# secondary-accent-background = "#9ac2ff"  # Вторичный акцент при наведении.
+# tertiary-accent-background = "#9ac2ff"  # Акцент при нажатии.
+# accent-disabled = "#FFFFFF29"  # Недоступный акцент.
+# accent-control-border = "#FFFFFF14"  # Контур акцентного элемента.
+# control-border = "#FFFFFF17"  # Контур обычного элемента.
+# text-accent-foreground-secondary = "#00000080"  # Вторичная подпись на акценте.
+# text-accent-foreground-disabled = "#FFFFFF87"  # Недоступная подпись на акценте.
+# text-secondary = "#FFFFFFC9"  # Вторичный текст.
+# text-tertiary = "#FFFFFF8A"  # Третичный текст.
+# text-disabled = "#FFFFFF5E"  # Недоступный текст.
+# text-control-border = "#FFFFFF14"  # Рамка текстового поля.
+# control-secondary = "#FFFFFF14"  # Вторичный фон элемента.
+# control-tertiary = "#FFFFFF08"  # Фон нажатого элемента.
+# control-disabled = "#FFFFFF0A"  # Фон недоступного элемента.
+# control-alt-secondary = "#0000001A"  # Альтернативная вторичная заливка.
+# control-alt-tertiary = "#FFFFFF0A"  # Альтернативная третичная заливка.
+# control-alt-quaternary = "#FFFFFF12"  # Альтернативная заливка при нажатии.
+# control-alt-disabled = "#00000000"  # Альтернативная недоступная заливка.
+# control-strong-stroke = "#FFFFFF99"  # Контрастный штрих.
+# control-strong-stroke-disabled = "#FFFFFF29"  # Контрастный штрих недоступного элемента.
+# control-solid = "#454545"  # Непрозрачная заливка.
+# circle-border = "#FFFFFF17"  # Обводка кружка.
+# control-input-active = "#1E1E1EB3"  # Фон активного поля ввода.
+# focus-stroke-inner = "#000000B3"  # Внутренняя обводка фокуса.
+# focus-stroke-outer = "#FFFFFF"  # Внешняя обводка фокуса.
+# control-background-stroke-flyout = "#00000033"  # Граница всплывающей панели.
+# sub-title-secondary = "#FFFFFF0F"  # Вторичная заливка заголовка.
+# sub-title-tertiary = "#FFFFFF0A"  # Третичная заливка заголовка.
+# shadow = "#00000042"  # Тень.
+# subtle = "#FFFFFF0F"  # Ненавязчивая заливка.
+# subtle-secondary = "#FFFFFF0F"  # Вторичная ненавязчивая заливка.
+# subtle-tertiary = "#FFFFFF0A"  # Третичная ненавязчивая заливка.
+# divider = "#FFFFFF14"  # Разделитель.
+# layer-on-mica-base-alt = "#3A3A3A73"  # Основной слой поверхности.
+# layer-on-mica-base-alt-secondary = "#FFFFFF0F"  # Вторичный слой поверхности.
+# card-stroke = "#0000001A"  # Контур карточки.
+# state = "#ffffff"  # Основной слой состояния.
+# state-secondary = "#000000"  # Вторичный слой состояния.
+
+# Локальные примеры. Раскомментируйте заголовок нужной секции и нужные ключи.
+# Приоритет: экземпляр в состоянии → экземпляр → тип в состоянии → тип → global.
+# light или dark перед widgets/instances ограничивает секцию выбранным режимом.
+# state-* задаёт свойство указанной части прямо в состоянии и перекрывает цвет роли.
+# Вложенные компоненты могут иметь собственную секцию (например, ScrollView).
+# Контейнеры без собственных рисуемых частей используют оформление дочерних виджетов.
+
+# [widgets.AboutSlint]
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# font-weight = 400  # Насыщенность, 100…1000; 400 — обычный, 700 — жирный.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+
+# [widgets.Button]
+# accent-background = "#4886be"  # Акцентная заливка.
+# accent-control-border = "#4886be"  # Контур акцентного элемента.
+# accent-foreground = "#4886be"  # Текст и значки поверх акцента.
+# border-width = 1  # Толщина обводки, 0…8 px.
+# control-background = "#4886be"  # Фон элемента управления.
+# control-border = "#4886be"  # Контур обычного элемента.
+# control-foreground = "#4886be"  # Подпись элемента управления.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# font-size = 16  # Базовый размер шрифта, 6…64 логических px.
+# font-weight = 400  # Насыщенность, 100…1000; 400 — обычный, 700 — жирный.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+
+# [widgets.Button.animate-background]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.Button.animate-border-color]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.Button.animate-color]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.Button.checked]
+# accent-background = "#4886be"  # Акцентная заливка.
+# accent-control-border = "#4886be"  # Контур акцентного элемента.
+# accent-foreground = "#4886be"  # Текст и значки поверх акцента.
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-i-border-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-root-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.Button.disabled]
+# accent-disabled = "#4886be"  # Недоступный акцент.
+# border = "#4886be"  # Общая граница.
+# control-disabled = "#4886be"  # Фон недоступного элемента.
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-i-border-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-root-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# text-accent-foreground-disabled = "#4886be"  # Недоступная подпись на акценте.
+# text-disabled = "#4886be"  # Недоступный текст.
+
+# [widgets.Button.hover]
+# control-secondary = "#4886be"  # Вторичный фон элемента.
+# secondary-accent-background = "#4886be"  # Вторичный акцент при наведении.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.Button.pressed]
+# border = "#4886be"  # Общая граница.
+# control-tertiary = "#4886be"  # Фон нажатого элемента.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-i-border-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-root-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# tertiary-accent-background = "#4886be"  # Акцент при нажатии.
+# text-accent-foreground-secondary = "#4886be"  # Вторичная подпись на акценте.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.CheckBox]
+# accent-foreground = "#4886be"  # Текст и значки поверх акцента.
+# control-alt-secondary = "#4886be"  # Альтернативная вторичная заливка.
+# control-strong-stroke = "#4886be"  # Контрастный штрих.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# font-size = 16  # Базовый размер шрифта, 6…64 логических px.
+# font-weight = 400  # Насыщенность, 100…1000; 400 — обычный, 700 — жирный.
+# foreground = "#4886be"  # Основной текст.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+
+# [widgets.CheckBox.animate-background]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.CheckBox.animate-border-color]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.CheckBox.animate-colorize]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.CheckBox.animate-text-color]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.CheckBox.checked]
+# accent-background = "#4886be"  # Акцентная заливка.
+# state-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.CheckBox.disabled]
+# accent-disabled = "#4886be"  # Недоступный акцент.
+# control-alt-disabled = "#4886be"  # Альтернативная недоступная заливка.
+# control-strong-stroke-disabled = "#4886be"  # Контрастный штрих недоступного элемента.
+# state-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-border-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-icon-colorize = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-root-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# text-accent-foreground-disabled = "#4886be"  # Недоступная подпись на акценте.
+# text-disabled = "#4886be"  # Недоступный текст.
+
+# [widgets.CheckBox.hover]
+# control-alt-tertiary = "#4886be"  # Альтернативная третичная заливка.
+# secondary-accent-background = "#4886be"  # Вторичный акцент при наведении.
+# state-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+
+# [widgets.CheckBox.pressed]
+# control-alt-quaternary = "#4886be"  # Альтернативная заливка при нажатии.
+# control-strong-stroke-disabled = "#4886be"  # Контрастный штрих недоступного элемента.
+# state-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-border-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-icon-colorize = "#4886be"  # Цвет указанной части в этом состоянии.
+# tertiary-accent-background = "#4886be"  # Акцент при нажатии.
+# text-accent-foreground-secondary = "#4886be"  # Вторичная подпись на акценте.
+
+# [widgets.ComboBox]
+# border-width = 1  # Толщина обводки, 0…8 px.
+# control-background = "#4886be"  # Фон элемента управления.
+# control-border = "#4886be"  # Контур обычного элемента.
+# control-foreground = "#4886be"  # Подпись элемента управления.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# font-size = 16  # Базовый размер шрифта, 6…64 логических px.
+# font-weight = 400  # Насыщенность, 100…1000; 400 — обычный, 700 — жирный.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.ComboBox.animate-border-color]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.ComboBox.animate-colorize]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.ComboBox.disabled]
+# border = "#4886be"  # Общая граница.
+# control-disabled = "#4886be"  # Фон недоступного элемента.
+# state-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-background-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-icon-colorize = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# text-disabled = "#4886be"  # Недоступный текст.
+
+# [widgets.ComboBox.hover]
+# control-secondary = "#4886be"  # Вторичный фон элемента.
+# state-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+
+# [widgets.ComboBox.pressed]
+# border = "#4886be"  # Общая граница.
+# control-alt-tertiary = "#4886be"  # Альтернативная третичная заливка.
+# state-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-background-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-icon-colorize = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# text-secondary = "#4886be"  # Вторичный текст.
+# text-tertiary = "#4886be"  # Третичный текст.
+
+# [widgets.DatePickerPopup]
+# accent-background = "#4886be"  # Акцентная заливка.
+# accent-foreground = "#4886be"  # Текст и значки поверх акцента.
+# border = "#4886be"  # Общая граница.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# foreground = "#4886be"  # Основной текст.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# state = "#4886be"  # Основной слой состояния.
+# state-secondary = "#4886be"  # Вторичный слой состояния.
+
+# [widgets.DatePickerPopup.disabled]
+# state-root-opacity = 1.0  # Непрозрачность этой части, 0…1.
+
+# [widgets.DatePickerPopup.selected]
+# state-background-layer-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-text-label-color = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.DatePickerPopup.today]
+# state-background-layer-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-background-layer-border-width = 2  # Размер этой части в данном состоянии, 0…24 px.
+
+# [widgets.GroupBox]
+# control-foreground = "#4886be"  # Подпись элемента управления.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# text-disabled = "#4886be"  # Недоступный текст.
+
+# [widgets.LineEdit]
+# accent-foreground = "#4886be"  # Текст и значки поверх акцента.
+# border-width = 1  # Толщина обводки, 0…8 px.
+# control-background = "#4886be"  # Фон элемента управления.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# font-size = 16  # Базовый размер шрифта, 6…64 логических px.
+# font-weight = 400  # Насыщенность, 100…1000; 400 — обычный, 700 — жирный.
+# foreground = "#4886be"  # Основной текст.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+# selection-background = "#4886be"  # Фон выделения текста.
+# text-control-border = "#4886be"  # Рамка текстового поля.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.LineEdit.disabled]
+# control-disabled = "#4886be"  # Фон недоступного элемента.
+# state-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-base-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# text-accent-foreground-disabled = "#4886be"  # Недоступная подпись на акценте.
+# text-disabled = "#4886be"  # Недоступный текст.
+
+# [widgets.LineEdit.focused]
+# accent-background = "#4886be"  # Акцентная заливка.
+# control-input-active = "#4886be"  # Фон активного поля ввода.
+# state-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-focus-border-background = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.ListItem]
+# accent-background = "#4886be"  # Акцентная заливка.
+# alternate-background = "#4886be"  # Чередующийся фон строки.
+# border-width = 1  # Толщина обводки, 0…8 px.
+# control-background-stroke-flyout = "#4886be"  # Граница всплывающей панели.
+# control-foreground = "#4886be"  # Подпись элемента управления.
+# focus-stroke-inner = "#4886be"  # Внутренняя обводка фокуса.
+# focus-stroke-outer = "#4886be"  # Внешняя обводка фокуса.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# font-size = 16  # Базовый размер шрифта, 6…64 логических px.
+# font-weight = 400  # Насыщенность, 100…1000; 400 — обычный, 700 — жирный.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+# shadow = "#4886be"  # Тень.
+
+# [widgets.ListItem.animate-color]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.ListItem.hover]
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-i-selector-height = 2  # Размер этой части в данном состоянии, 0…24 px.
+# state-i-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# subtle-secondary = "#4886be"  # Вторичная ненавязчивая заливка.
+# subtle-tertiary = "#4886be"  # Третичная ненавязчивая заливка.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.ListItem.is-selected]
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-i-selector-height = 2  # Размер этой части в данном состоянии, 0…24 px.
+# subtle-secondary = "#4886be"  # Вторичная ненавязчивая заливка.
+
+# [widgets.ListItem.pressed]
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# subtle-secondary = "#4886be"  # Вторичная ненавязчивая заливка.
+# subtle-tertiary = "#4886be"  # Третичная ненавязчивая заливка.
+
+# [widgets.ListView]
+# border = "#4886be"  # Общая граница.
+# border-width = 1  # Толщина обводки, 0…8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+
+# [widgets.ListView.animate-colorize]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.ListView.animate-height]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.ListView.animate-opacity]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.ListView.animate-size]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.ListView.animate-width]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.ListView.hover]
+# alternate-background = "#4886be"  # Чередующийся фон строки.
+# state-down-scroll-button-opacity = 1.0  # Непрозрачность этой части, 0…1.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-icon-colorize = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-opacity = 1.0  # Непрозрачность этой части, 0…1.
+# state-root-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-root-size = 2  # Размер этой части в данном состоянии, 0…24 px.
+# state-up-scroll-button-opacity = 1.0  # Непрозрачность этой части, 0…1.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.ListView.pressed]
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-icon-width = 2  # Размер этой части в данном состоянии, 0…24 px.
+# state-opacity = 1.0  # Непрозрачность этой части, 0…1.
+
+# [widgets.Menu]
+# background = "#4886be"  # Фон окна.
+# border = "#4886be"  # Общая граница.
+# border-width = 1  # Толщина обводки, 0…8 px.
+# control-alt-tertiary = "#4886be"  # Альтернативная третичная заливка.
+# foreground = "#4886be"  # Основной текст.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+# shadow = "#4886be"  # Тень.
+# subtle-secondary = "#4886be"  # Вторичная ненавязчивая заливка.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.Picker]
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+
+# [widgets.Picker.animate-transform-rotation]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.Picker.disabled]
+# state-root-opacity = 1.0  # Непрозрачность этой части, 0…1.
+
+# [widgets.Picker.highlighted]
+# state-root-background = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.Picker.hovered]
+# state-root-background = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.ProgressIndicator]
+# accent-background = "#4886be"  # Акцентная заливка.
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# border = "#4886be"  # Общая граница.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.RadioButton]
+# accent-background = "#4886be"  # Акцентная заливка.
+# border-width = 1  # Толщина обводки, 0…8 px.
+# control-alt-secondary = "#4886be"  # Альтернативная вторичная заливка.
+# control-strong-stroke = "#4886be"  # Контрастный штрих.
+# foreground = "#4886be"  # Основной текст.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+# state-secondary = "#4886be"  # Вторичный слой состояния.
+
+# [widgets.RadioButton.animate-background]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.RadioButton.animate-border-color]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.RadioButton.animate-border-width]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.RadioButton.animate-text-color]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.RadioButton.disabled]
+# accent-disabled = "#4886be"  # Недоступный акцент.
+# control-alt-disabled = "#4886be"  # Альтернативная недоступная заливка.
+# control-strong-stroke-disabled = "#4886be"  # Контрастный штрих недоступного элемента.
+# state-inner-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-outer-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-outer-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-root-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# text-disabled = "#4886be"  # Недоступный текст.
+
+# [widgets.RadioButton.hover]
+# control-alt-tertiary = "#4886be"  # Альтернативная третичная заливка.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-inner-border-width = 2  # Размер этой части в данном состоянии, 0…24 px.
+# state-outer-background = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.RadioButton.pressed]
+# control-alt-quaternary = "#4886be"  # Альтернативная заливка при нажатии.
+# control-strong-stroke-disabled = "#4886be"  # Контрастный штрих недоступного элемента.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-inner-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-inner-border-width = 2  # Размер этой части в данном состоянии, 0…24 px.
+# state-outer-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-outer-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# tertiary-accent-background = "#4886be"  # Акцент при нажатии.
+
+# [widgets.RadioGroup]
+# control-foreground = "#4886be"  # Подпись элемента управления.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# font-size = 16  # Базовый размер шрифта, 6…64 логических px.
+# font-weight = 400  # Насыщенность, 100…1000; 400 — обычный, 700 — жирный.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# text-disabled = "#4886be"  # Недоступный текст.
+
+# [widgets.ScrollView]
+# border = "#4886be"  # Общая граница.
+# border-width = 1  # Толщина обводки, 0…8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+
+# [widgets.ScrollView.animate-colorize]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.ScrollView.animate-height]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.ScrollView.animate-opacity]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.ScrollView.animate-size]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.ScrollView.animate-width]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.ScrollView.hover]
+# alternate-background = "#4886be"  # Чередующийся фон строки.
+# state-down-scroll-button-opacity = 1.0  # Непрозрачность этой части, 0…1.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-icon-colorize = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-opacity = 1.0  # Непрозрачность этой части, 0…1.
+# state-root-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-root-size = 2  # Размер этой части в данном состоянии, 0…24 px.
+# state-up-scroll-button-opacity = 1.0  # Непрозрачность этой части, 0…1.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.ScrollView.pressed]
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-icon-width = 2  # Размер этой части в данном состоянии, 0…24 px.
+# state-opacity = 1.0  # Непрозрачность этой части, 0…1.
+
+# [widgets.Slider]
+# accent-background = "#4886be"  # Акцентная заливка.
+# border = "#4886be"  # Общая граница.
+# border-width = 1  # Толщина обводки, 0…8 px.
+# circle-border = "#4886be"  # Обводка кружка.
+# control-solid = "#4886be"  # Непрозрачная заливка.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+# slider-track-thickness = 4  # Толщина дорожки слайдера, 1…12 px.
+# thumb-size = 12  # Диаметр кружка Slider и Switch в покое, 6…16 px.
+
+# [widgets.Slider.animate-background]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.Slider.animate-height]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.Slider.animate-width]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.Slider.disabled]
+# accent-disabled = "#4886be"  # Недоступный акцент.
+# state-rail-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-thumb-inner-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-track-background = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.Slider.focused]
+# focus-stroke-outer = "#4886be"  # Внешняя обводка фокуса.
+# state-thumb-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.Slider.hover]
+# secondary-accent-background = "#4886be"  # Вторичный акцент при наведении.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-thumb-inner-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# thumb-hover-growth = 0  # Прибавка к диаметру при наведении, 0…4 px.
+
+# [widgets.Slider.pressed]
+# border = "#4886be"  # Общая граница.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-thumb-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-thumb-inner-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# tertiary-accent-background = "#4886be"  # Акцент при нажатии.
+# thumb-press-height = 0  # Прибавка к высоте при нажатии, −6…6 px. Итог по каждой оси ограничен 4…20 px.
+# thumb-press-width = 0  # Прибавка к ширине при нажатии, −6…6 px. Ноль сохраняет ширину в покое.
+
+# [widgets.SpinBox]
+# accent-foreground = "#4886be"  # Текст и значки поверх акцента.
+# border-width = 1  # Толщина обводки, 0…8 px.
+# control-background = "#4886be"  # Фон элемента управления.
+# control-foreground = "#4886be"  # Подпись элемента управления.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# font-size = 16  # Базовый размер шрифта, 6…64 логических px.
+# font-weight = 400  # Насыщенность, 100…1000; 400 — обычный, 700 — жирный.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+# selection-background = "#4886be"  # Фон выделения текста.
+# text-control-border = "#4886be"  # Рамка текстового поля.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.SpinBox.animate-colorize]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.SpinBox.disabled]
+# border = "#4886be"  # Общая граница.
+# control-disabled = "#4886be"  # Фон недоступного элемента.
+# state-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-background-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-base-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# text-accent-foreground-disabled = "#4886be"  # Недоступная подпись на акценте.
+# text-disabled = "#4886be"  # Недоступный текст.
+
+# [widgets.SpinBox.focused]
+# accent-background = "#4886be"  # Акцентная заливка.
+# border = "#4886be"  # Общая граница.
+# control-input-active = "#4886be"  # Фон активного поля ввода.
+# state-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-background-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-focus-border-background = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.SpinBox.pressed]
+# state-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# subtle = "#4886be"  # Ненавязчивая заливка.
+
+# [widgets.Spinner]
+# accent-background = "#4886be"  # Акцентная заливка.
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+# spinner-stroke-width = 3  # Толщина линии кругового индикатора, 1…8 px.
+
+# [widgets.StandardButton]
+# accent-background = "#4886be"  # Акцентная заливка.
+# accent-control-border = "#4886be"  # Контур акцентного элемента.
+# accent-foreground = "#4886be"  # Текст и значки поверх акцента.
+# border-width = 1  # Толщина обводки, 0…8 px.
+# control-background = "#4886be"  # Фон элемента управления.
+# control-border = "#4886be"  # Контур обычного элемента.
+# control-foreground = "#4886be"  # Подпись элемента управления.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+
+# [widgets.StandardButton.animate-background]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.StandardButton.animate-border-color]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.StandardButton.animate-color]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.StandardButton.checked]
+# accent-background = "#4886be"  # Акцентная заливка.
+# accent-control-border = "#4886be"  # Контур акцентного элемента.
+# accent-foreground = "#4886be"  # Текст и значки поверх акцента.
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-i-border-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-root-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.StandardButton.disabled]
+# accent-disabled = "#4886be"  # Недоступный акцент.
+# border = "#4886be"  # Общая граница.
+# control-disabled = "#4886be"  # Фон недоступного элемента.
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-i-border-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-root-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# text-accent-foreground-disabled = "#4886be"  # Недоступная подпись на акценте.
+# text-disabled = "#4886be"  # Недоступный текст.
+
+# [widgets.StandardButton.hover]
+# control-secondary = "#4886be"  # Вторичный фон элемента.
+# secondary-accent-background = "#4886be"  # Вторичный акцент при наведении.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.StandardButton.pressed]
+# border = "#4886be"  # Общая граница.
+# control-tertiary = "#4886be"  # Фон нажатого элемента.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-i-border-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-root-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# tertiary-accent-background = "#4886be"  # Акцент при нажатии.
+# text-accent-foreground-secondary = "#4886be"  # Вторичная подпись на акценте.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.StandardListView]
+# accent-background = "#4886be"  # Акцентная заливка.
+# alternate-background = "#4886be"  # Чередующийся фон строки.
+# border = "#4886be"  # Общая граница.
+# border-width = 1  # Толщина обводки, 0…8 px.
+# control-background-stroke-flyout = "#4886be"  # Граница всплывающей панели.
+# control-foreground = "#4886be"  # Подпись элемента управления.
+# focus-stroke-inner = "#4886be"  # Внутренняя обводка фокуса.
+# focus-stroke-outer = "#4886be"  # Внешняя обводка фокуса.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+# shadow = "#4886be"  # Тень.
+
+# [widgets.StandardListView.animate-color]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.StandardListView.animate-colorize]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.StandardListView.animate-height]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.StandardListView.animate-opacity]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.StandardListView.animate-size]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.StandardListView.animate-width]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.StandardListView.hover]
+# alternate-background = "#4886be"  # Чередующийся фон строки.
+# state-down-scroll-button-opacity = 1.0  # Непрозрачность этой части, 0…1.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-i-selector-height = 2  # Размер этой части в данном состоянии, 0…24 px.
+# state-i-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-icon-colorize = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-opacity = 1.0  # Непрозрачность этой части, 0…1.
+# state-root-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-root-size = 2  # Размер этой части в данном состоянии, 0…24 px.
+# state-up-scroll-button-opacity = 1.0  # Непрозрачность этой части, 0…1.
+# subtle-secondary = "#4886be"  # Вторичная ненавязчивая заливка.
+# subtle-tertiary = "#4886be"  # Третичная ненавязчивая заливка.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.StandardListView.is-selected]
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-i-selector-height = 2  # Размер этой части в данном состоянии, 0…24 px.
+# subtle-secondary = "#4886be"  # Вторичная ненавязчивая заливка.
+
+# [widgets.StandardListView.pressed]
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-i-background-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-icon-width = 2  # Размер этой части в данном состоянии, 0…24 px.
+# state-opacity = 1.0  # Непрозрачность этой части, 0…1.
+# subtle-secondary = "#4886be"  # Вторичная ненавязчивая заливка.
+# subtle-tertiary = "#4886be"  # Третичная ненавязчивая заливка.
+
+# [widgets.StandardTableView]
+# accent-background = "#4886be"  # Акцентная заливка.
+# background = "#4886be"  # Фон окна.
+# control-background = "#4886be"  # Фон элемента управления.
+# control-foreground = "#4886be"  # Подпись элемента управления.
+# divider = "#4886be"  # Разделитель.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# font-size = 16  # Базовый размер шрифта, 6…64 логических px.
+# font-weight = 400  # Насыщенность, 100…1000; 400 — обычный, 700 — жирный.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.StandardTableView.animate-background]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.StandardTableView.animate-colorize]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.StandardTableView.animate-height]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.StandardTableView.hover]
+# control-secondary = "#4886be"  # Вторичный фон элемента.
+# state-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-root-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-selector-height = 2  # Размер этой части в данном состоянии, 0…24 px.
+# sub-title-tertiary = "#4886be"  # Третичная заливка заголовка.
+# subtle-secondary = "#4886be"  # Вторичная ненавязчивая заливка.
+# subtle-tertiary = "#4886be"  # Третичная ненавязчивая заливка.
+
+# [widgets.StandardTableView.pressed]
+# control-secondary = "#4886be"  # Вторичный фон элемента.
+# state-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-root-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# subtle-secondary = "#4886be"  # Вторичная ненавязчивая заливка.
+# subtle-tertiary = "#4886be"  # Третичная ненавязчивая заливка.
+
+# [widgets.StandardTableView.selected]
+# state-root-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-selector-height = 2  # Размер этой части в данном состоянии, 0…24 px.
+# subtle-secondary = "#4886be"  # Вторичная ненавязчивая заливка.
+
+# [widgets.Switch]
+# circle-border = "#4886be"  # Обводка кружка.
+# control-alt-secondary = "#4886be"  # Альтернативная вторичная заливка.
+# control-strong-stroke = "#4886be"  # Контрастный штрих.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# font-size = 16  # Базовый размер шрифта, 6…64 логических px.
+# font-weight = 400  # Насыщенность, 100…1000; 400 — обычный, 700 — жирный.
+# foreground = "#4886be"  # Основной текст.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+# switch-slide = false  # Плавный ход кружка при переключении; время и кривая задаются через Switch.animate-x.
+# switch-thumb-inset = 4  # Отступ кружка от края переключателя, 0…8 px.
+# text-secondary = "#4886be"  # Вторичный текст.
+# thumb-size = 12  # Диаметр кружка Slider и Switch в покое, 6…16 px.
+
+# [widgets.Switch.animate-background]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.Switch.animate-height]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.Switch.animate-width]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.Switch.animate-x]
+# animations = true  # Включить переходы; false применяет значение состояния мгновенно.
+# curve = [0.25, 0.1, 0.25, 1.0]  # Кубическая Безье [x1,y1,x2,y2]: x в 0…1, y в −4…4; линейная [0,0,1,1].
+# duration = 180  # Длительность перехода до учёта скорости, 0…10000 мс.
+# speed = 1.0  # Множитель скорости, 0.05…20; 2.0 вдвое быстрее.
+
+# [widgets.Switch.disabled]
+# accent-disabled = "#4886be"  # Недоступный акцент.
+# control-strong-stroke-disabled = "#4886be"  # Контрастный штрих недоступного элемента.
+# state-rail-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-rail-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-root-text-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-thumb-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# text-accent-foreground-disabled = "#4886be"  # Недоступная подпись на акценте.
+# text-disabled = "#4886be"  # Недоступный текст.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.Switch.hover]
+# accent-foreground = "#4886be"  # Текст и значки поверх акцента.
+# control-alt-tertiary = "#4886be"  # Альтернативная третичная заливка.
+# secondary-accent-background = "#4886be"  # Вторичный акцент при наведении.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-rail-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-thumb-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-thumb-border-width = 2  # Размер этой части в данном состоянии, 0…24 px.
+# text-secondary = "#4886be"  # Вторичный текст.
+# thumb-hover-growth = 0  # Прибавка к диаметру при наведении, 0…4 px.
+
+# [widgets.Switch.pressed]
+# accent-foreground = "#4886be"  # Текст и значки поверх акцента.
+# control-alt-quaternary = "#4886be"  # Альтернативная заливка при нажатии.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-rail-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-thumb-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-thumb-border-width = 2  # Размер этой части в данном состоянии, 0…24 px.
+# tertiary-accent-background = "#4886be"  # Акцент при нажатии.
+# text-secondary = "#4886be"  # Вторичный текст.
+# thumb-press-height = 0  # Прибавка к высоте при нажатии, −6…6 px. Итог по каждой оси ограничен 4…20 px.
+# thumb-press-width = 0  # Прибавка к ширине при нажатии, −6…6 px. Ноль сохраняет ширину в покое.
+
+# [widgets.Switch.selected]
+# accent-background = "#4886be"  # Акцентная заливка.
+# accent-foreground = "#4886be"  # Текст и значки поверх акцента.
+# circle-border = "#4886be"  # Обводка кружка.
+# state-rail-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-thumb-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-thumb-border-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-thumb-border-width = 2  # Размер этой части в данном состоянии, 0…24 px.
+
+# [widgets.TabWidget]
+# card-stroke = "#4886be"  # Контур карточки.
+# control-foreground = "#4886be"  # Подпись элемента управления.
+# divider = "#4886be"  # Разделитель.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# inactive-background = "#334155"  # Фон невыбранной вкладки без наведения. По умолчанию прозрачный.
+# inactive-border-width = 0  # Толщина контура остальных вкладок, 0…8 px. По умолчанию 0.
+# inactive-radius = 16  # Радиус остальных вкладок, 0…256 px. Наследует radius.
+# layer-on-mica-base-alt = "#4886be"  # Основной слой поверхности.
+# layer-on-mica-base-alt-secondary = "#4886be"  # Вторичный слой поверхности.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+# selected-border-width = 1  # Толщина контура выбранной вкладки, 0…8 px. По умолчанию 1.
+# selected-radius = 16  # Радиус выбранной вкладки, 0…256 px. Наследует radius.
+# tab-baseline-width = 0  # Толщина нижней линии невыбранных вкладок, 0…8 px. По умолчанию 1.
+# tab-detached = true  # Замкнуть контур и скруглить нижние углы. По умолчанию false.
+# tab-divider-width = 0  # Толщина разделителя между вкладками, 0…8 px. По умолчанию 2.
+# tab-inset-x = 3  # Боковой отступ фона с каждой стороны, 0…8 px. По умолчанию 0.
+# tab-inset-y = 2  # Отступ фона сверху, а при tab-detached также снизу, 0…8 px. По умолчанию 1.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.TextEdit]
+# border-width = 1  # Толщина обводки, 0…8 px.
+# control-background = "#4886be"  # Фон элемента управления.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# font-size = 16  # Базовый размер шрифта, 6…64 логических px.
+# font-weight = 400  # Насыщенность, 100…1000; 400 — обычный, 700 — жирный.
+# foreground = "#4886be"  # Основной текст.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+# selection-background = "#4886be"  # Фон выделения текста.
+# selection-foreground = "#4886be"  # Выделенный текст.
+# text-control-border = "#4886be"  # Рамка текстового поля.
+# text-secondary = "#4886be"  # Вторичный текст.
+
+# [widgets.TextEdit.disabled]
+# control-disabled = "#4886be"  # Фон недоступного элемента.
+# state-base-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# text-accent-foreground-disabled = "#4886be"  # Недоступная подпись на акценте.
+# text-disabled = "#4886be"  # Недоступный текст.
+
+# [widgets.TextEdit.focused]
+# accent-background = "#4886be"  # Акцентная заливка.
+# control-input-active = "#4886be"  # Фон активного поля ввода.
+# state-base-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-i-focus-border-background = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.TimePickerPopup]
+# accent-background = "#4886be"  # Акцентная заливка.
+# accent-foreground = "#4886be"  # Текст и значки поверх акцента.
+# background = "#4886be"  # Фон окна.
+# border = "#4886be"  # Общая граница.
+# border-width = 1  # Толщина обводки, 0…8 px.
+# control-background = "#4886be"  # Фон элемента управления.
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# foreground = "#4886be"  # Основной текст.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+
+# [widgets.TimePickerPopup.checked]
+# state-background-layer-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-label-color = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-text-input-color = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.TimePickerPopup.selected]
+# state-text-label-color = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.ToolTip]
+# border-width = 1  # Толщина обводки, 0…8 px.
+# radius = 10  # Скругление рамок, 0…256 логических пикселей.
+
+# [widgets.menu-base]
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# font-size = 16  # Базовый размер шрифта, 6…64 логических px.
+# font-weight = 400  # Насыщенность, 100…1000; 400 — обычный, 700 — жирный.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+
+# [widgets.menu-base.disabled]
+# state-label-opacity = 1.0  # Непрозрачность этой части, 0…1.
+
+# [widgets.menu-base.has-hover]
+# state-background-layer-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-label-color = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.menu-base.is-current]
+# state-background-layer-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-label-color = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.menu-base.pressed]
+# state-background-layer-background = "#4886be"  # Цвет указанной части в этом состоянии.
+# state-feedback = true  # Оформление при наведении и нажатии. false пропускает это визуальное состояние; управляющее действие сохраняется.
+# state-label-color = "#4886be"  # Цвет указанной части в этом состоянии.
+
+# [widgets.radiogroup-base]
+# font-family = "Sans Serif"  # Семейство установленного шрифта; пустая строка выбирает системный шрифт.
+# font-italic = false  # Курсив подписей и полей ввода: true или false.
+# letter-spacing = 0  # Межбуквенный интервал подписей и полей ввода, от −1 до 8 px.
+
+# [dark.widgets.Button.hover]
+# control-secondary = "#36445a"  # Только тёмный режим.
+
+# Для Button { theme-scope: "Button#save"; }
+# [instances.save]
+# radius = 12  # Только эта кнопка.
+# [instances.save.pressed]
+# state-i-background-background = "#284868"  # Заливка при нажатии.

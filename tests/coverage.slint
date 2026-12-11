@@ -1,0 +1,31 @@
+// slintth: use SlintTh
+import { AboutSlint, Button, StandardButton, CheckBox, ComboBox, GroupBox, LineEdit,
+    RadioGroup, ListView, StandardListView, ProgressIndicator, Slider, SpinBox, Spinner,
+    TabWidget, VerticalBox, HorizontalBox, GridBox, ScrollView, StandardTableView,
+    Switch, TextEdit, TimePickerPopup, DatePickerPopup, Palette } from "std-widgets.slint";
+
+export component Probe inherits Window {
+    out property <string> family: root.default-font-family;
+    out property <length> body-size: root.default-font-size;
+    out property <int> body-weight: root.default-font-weight;
+    out property <brush> paint: Palette.background;
+    out property <brush> disabled-face: regular.face;
+    out property <brush> explicit-face: fixed.face;
+    out property <length> radius: regular.corner-radius;
+    out property <length> instance-radius: save.corner-radius;
+    out property <length> explicit-radius: fixed.corner-radius;
+    regular := Button { enabled: false; }
+    save := Button { theme-scope: "Button#save"; }
+    fixed := Button { enabled: false; face: #010203; corner-radius: 3px; }
+    StandardButton { } CheckBox { } ComboBox { } GroupBox { }
+    out property <string> editor-font: editor.font-family;
+    out property <length> editor-size: editor.font-size;
+    out property <length> fixed-editor-size: fixed-editor.font-size;
+    editor := LineEdit { } fixed-editor := LineEdit { font-size: 26px; } RadioGroup { RadioButton { text: "Radio"; } }
+    ListView { } StandardListView { } ProgressIndicator { }
+    Slider { } SpinBox { } Spinner { }
+    TabWidget { Tab { title: "Tab"; } }
+    VerticalBox { } HorizontalBox { } GridBox { } ScrollView { }
+    StandardTableView { } Switch { } TextEdit { }
+    TimePickerPopup { } DatePickerPopup { } AboutSlint { }
+}

@@ -1,0 +1,12 @@
+[package]
+name = "slintth-cpp"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+i-slint-compiler = { path = "../../build/sdk/i-slint-compiler", features = ["cpp", "display-diagnostics"] }
+spin_on = "0.1"
+
+[profile.dev]
+debug = 0

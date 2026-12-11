@@ -1,0 +1,21 @@
+[package]
+name = "slintth-example"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+slint = { version = "=1.18.1", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-software"] }
+
+[build-dependencies]
+slint-build = "=1.18.1"
+
+[patch.crates-io]
+slint = { path = "../../build/sdk/slint" }
+i-slint-compiler = { path = "../../build/sdk/i-slint-compiler" }
+
+[profile.dev]
+debug = 0
+
+[dev-dependencies]
+tempfile = "3"
