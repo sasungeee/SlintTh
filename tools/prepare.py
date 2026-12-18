@@ -38,6 +38,7 @@ def unpack(name, cache, dest):
 
 def copy_notices(dest):
     shutil.copy2(ROOT / "LICENSE", dest / "LICENSE-SlintTh")
+    shutil.copy2(ROOT / "LICENSE-BSD-3-Clause", dest / "LICENSE-BSD-3-Clause-SlintTh")
     shutil.copy2(ROOT / "NOTICE", dest / "NOTICE-SlintTh")
 
 

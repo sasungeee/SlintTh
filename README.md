@@ -105,14 +105,6 @@ python3 tools/config_reference.py --check
 
 ## Licensing and distribution
 
-The [BSD-3-Clause license](LICENSE) covers original SlintTh code. You can use that code in open or closed applications. Keep the copyright notice, conditions and disclaimer in source distributions and reproduce them in documentation or other materials shipped with binaries. Do not imply endorsement by the contributors.
+SlintTh, including its runtime, tools and examples, is licensed under [GPL-3.0-only](LICENSE). The locally prepared SDK uses Slint 1.18.1 under its GPLv3 option. See [NOTICE](NOTICE) for the changes to Slint. Keep upstream notices and the [historical BSD terms](LICENSE-BSD-3-Clause) for earlier code.
 
-Slint has separate terms. Run `python3 tools/prepare.py` locally or in CI. The script verifies the three pinned archives before applying [SlintTh edits](tools/sdk_edits.py) and generating widgets. Keep `build/sdk/` and `build/slint-source/` out of source releases and public build artifacts. See [NOTICE](NOTICE) for changes. Preserve upstream license notices and check the licenses of other dependencies.
-
-For an eligible closed-source desktop application using [Slint Royalty-Free 2.0](https://slint.dev/legal/royalty-free/):
-
-1. Ship Slint only as an integrated part of the application. Do not expose Slint APIs or distribute the SDK, bindings or compiler separately under these terms. Embedded systems are excluded.
-2. Include the standard `AboutSlint` widget on an About screen accessible from the top-level menu, as in [SlintTh Gallery](https://github.com/sasungeee/SlintTh-Gallery). Section 2 also permits a splash screen when there is no About screen, or a clearly visible official badge on a public webpage.
-3. Include the SlintTh BSD license and applicable third-party notices with the application. The theme does not insert attribution automatically.
-
-Local preparation does not grant additional rights. For other uses, check the [Slint license options](https://slint.dev/get-started). Choosing Slint’s GPLv3 option requires distributing the combined work under GPLv3 and complying with its source requirements.
+When distributing an application linked with the SlintTh runtime, provide the combined work under GPLv3. Include the license and applicable notices, mark changes and dates, and follow the source distribution requirements in sections 4–6. For binary downloads, offer the complete corresponding source alongside the binaries at no extra charge, including required dependencies, SDK sources, generators and build scripts. A preparation script alone does not contain those sources.

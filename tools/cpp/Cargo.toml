@@ -3,7 +3,7 @@ name = "slintth-cpp"
 version = "0.1.0"
 edition = "2021"
 publish = false
-license = "BSD-3-Clause"
+license = "GPL-3.0-only"
 
 [dependencies]
 i-slint-compiler = { path = "../../build/sdk/i-slint-compiler", features = ["cpp", "display-diagnostics"] }
