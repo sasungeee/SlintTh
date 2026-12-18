@@ -103,4 +103,11 @@ cargo test --locked --manifest-path tests/sdk/Cargo.toml
 python3 tools/config_reference.py --check
 ```
 
-Original SlintTh code uses the [BSD 3-Clause License](LICENSE). The prepared SDK retains the license notices and terms shipped with upstream Slint.
+## Licensing and distribution
+
+SlintTh uses [GPL-3.0-only](LICENSE), including Slint 1.18.1 under its GPL option. See [NOTICE](NOTICE) for modifications and [the earlier BSD terms](LICENSE-BSD-3-Clause) for retained notices. The standalone loader depends on TOML. The patched Slint API and interpreter link that loader into applications.
+
+- Private builds do not require public source publication. When distributing a combined application, license the whole work under GPLv3 and keep all applicable copyright, license and warranty notices. Slint’s royalty-free badge option does not waive SlintTh’s GPL obligations.
+- Mark changes and their dates prominently. Preserve upstream notices and include the GPL, the retained BSD terms, and applicable third-party notices. Keep appropriate legal notices in interactive interfaces where required by GPL section 5(d).
+- For downloadable binaries, offer the complete corresponding source at no extra charge alongside each binary. Include the exact application and theme revisions, upstream sources, patches, generators, required dependency sources, lockfiles, and build and installation scripts. A Git archive that omits submodules or a script that only downloads dependencies is insufficient by itself.
+- Check [GPL sections 4–6](https://opensource.org/license/gpl-3-0) for other distribution methods and installation information for user products. Obtain separate permissions before distributing a proprietary combined build.

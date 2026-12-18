@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import tempfile
 
-from prepare import ROOT
+from prepare import ROOT, copy_notices
 
 # Recorded in .cargo_vcs_info.json in all three verified crates.
 REVISION = "372cf0ee5577c3dfec309a45e7b778ba4e81b734"
@@ -48,6 +48,8 @@ def main():
             base = tree / roots[crate]
             with (base / "Cargo.toml").open("a") as manifest:
                 manifest.write(f'\n[dependencies.slintth-runtime]\npath = "{os.path.relpath(runtime, base)}"\n')
+        copy_notices(runtime)
+        shutil.copy2(ROOT / "NOTICE", tree / "NOTICE-SlintTh")
         tree.rename(output)
     print(output)
 

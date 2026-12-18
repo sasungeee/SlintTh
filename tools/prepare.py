@@ -36,6 +36,11 @@ def unpack(name, cache, dest):
         archive.unlink()
 
 
+def copy_notices(dest):
+    for name in ("LICENSE", "LICENSE-BSD-3-Clause", "NOTICE"):
+        shutil.copy2(ROOT / name, dest / name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "build/sdk")
@@ -53,6 +58,7 @@ def main():
         shutil.copytree(ROOT / "runtime", sdk / "runtime", ignore=shutil.ignore_patterns("target"))
         subprocess.run(["patch", "-s", "-p1", "-i", str(ROOT / "tools/sdk.patch")], cwd=sdk, check=True)
         generate(sdk / "i-slint-compiler/widgets")
+        copy_notices(sdk)
         sdk.rename(output)
     print(output)
 

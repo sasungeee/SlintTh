@@ -21,7 +21,7 @@ Use four spaces in Rust and Python, format Rust with `cargo fmt`, and follow Sli
 - Load `~/.config/SlintTh/config.toml` at startup or activation. Support global, widget, state, and opt-in instance overrides with validated fallbacks.
 - Provide independently configurable light and dark appearances. On Linux, detect automatic appearance and reduced motion through GSettings. Keep future platform adapters replaceable.
 - Expose animation enablement, speed, duration, and cubic Bézier easing, including per-transition settings where supported. Document limits on spring-like motion.
-- Pin the SDK and retain upstream license notices. Original SlintTh code uses BSD-3-Clause.
+- Pin the SDK and retain upstream license notices. SlintTh uses GPL-3.0-only. Retain the BSD notices for earlier code.
 
 ## Commits and Pull Requests
 
