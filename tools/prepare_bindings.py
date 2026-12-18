@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 
 from prepare import ROOT, copy_notices
+from sdk_edits import EDITS
 
 # Recorded in .cargo_vcs_info.json in all three verified crates.
 REVISION = "372cf0ee5577c3dfec309a45e7b778ba4e81b734"
@@ -34,10 +35,8 @@ def main():
             raise ValueError("Unexpected upstream revision")
         roots = {"i-slint-compiler": "internal/compiler", "slint-interpreter": "internal/interpreter",
                  "slint": "api/rs/slint"}
-        for line in (ROOT / "tools/sdk.patch").read_text().splitlines():
-            if not line.startswith("+++ b/"):
-                continue
-            crate, name = line[6:].split("/", 1)
+        for path in EDITS:
+            crate, name = path.split("/", 1)
             if name != "Cargo.toml":
                 shutil.copyfile(args.sdk / crate / name, tree / roots[crate] / name)
         shutil.copytree(args.sdk / "i-slint-compiler/widgets/SlintTh",
@@ -48,8 +47,7 @@ def main():
             base = tree / roots[crate]
             with (base / "Cargo.toml").open("a") as manifest:
                 manifest.write(f'\n[dependencies.slintth-runtime]\npath = "{os.path.relpath(runtime, base)}"\n')
-        copy_notices(runtime)
-        shutil.copy2(ROOT / "NOTICE", tree / "NOTICE-SlintTh")
+        copy_notices(tree)
         tree.rename(output)
     print(output)
 

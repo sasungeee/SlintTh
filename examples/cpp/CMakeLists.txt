@@ -11,7 +11,7 @@ add_custom_command(OUTPUT "${HEADER}"
     COMMAND "${CARGO}" run --locked --manifest-path "${ROOT}/tools/cpp/Cargo.toml"
         --target-dir "${CARGO_OUT}" -- "${ROOT}/examples/hello.slint" "${HEADER}"
     DEPENDS "${ROOT}/examples/hello.slint" "${ROOT}/tools/cpp/src/main.rs"
-            "${ROOT}/tools/sdk.patch" "${ROOT}/tools/widgets.py"
+            "${ROOT}/tools/sdk_edits.py" "${ROOT}/tools/widgets.py"
     VERBATIM)
 add_custom_command(OUTPUT "${RUNTIME}"
     COMMAND "${CARGO}" build --release --locked --manifest-path "${ROOT}/runtime/Cargo.toml"

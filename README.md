@@ -12,7 +12,7 @@ cd SlintTh
 python3 tools/prepare.py
 ```
 
-Preparation requires Python 3.12+ and GNU patch. It verifies three pinned Slint crate archives against SHA-256 hashes, then assembles the themed SDK in `build/sdk/`. A populated Cargo cache or access to crates.io is required. Run this step once per fresh checkout.
+Preparation requires Python 3.12+. It verifies three pinned Slint crate archives against SHA-256 hashes, then assembles the themed SDK in `build/sdk/`. A populated Cargo cache or access to crates.io is required. Run this step once per fresh checkout.
 
 ## Use the theme in an application
 
@@ -93,7 +93,7 @@ curve = [0.25, 0.1, 0.25, 1.0]
 
 Uncomment the section header as well as its keys when editing an example. Instance state, instance, widget state, widget and global settings apply in descending priority. A light or dark override takes precedence within its section. For per-button rules, declare `theme-scope: "Button#save";` and configure `[instances.save]`.
 
-## Development and license
+## Development
 
 After preparing the SDK, run the following checks:
 
@@ -105,9 +105,14 @@ python3 tools/config_reference.py --check
 
 ## Licensing and distribution
 
-SlintTh uses [GPL-3.0-only](LICENSE), including Slint 1.18.1 under its GPL option. See [NOTICE](NOTICE) for modifications and [the earlier BSD terms](LICENSE-BSD-3-Clause) for retained notices. The standalone loader depends on TOML. The patched Slint API and interpreter link that loader into applications.
+The [BSD-3-Clause license](LICENSE) covers original SlintTh code. You can use that code in open or closed applications. Keep the copyright notice, conditions and disclaimer in source distributions and reproduce them in documentation or other materials shipped with binaries. Do not imply endorsement by the contributors.
 
-- Private builds do not require public source publication. When distributing a combined application, license the whole work under GPLv3 and keep all applicable copyright, license and warranty notices. Slint’s royalty-free badge option does not waive SlintTh’s GPL obligations.
-- Mark changes and their dates prominently. Preserve upstream notices and include the GPL, the retained BSD terms, and applicable third-party notices. Keep appropriate legal notices in interactive interfaces where required by GPL section 5(d).
-- For downloadable binaries, offer the complete corresponding source at no extra charge alongside each binary. Include the exact application and theme revisions, upstream sources, patches, generators, required dependency sources, lockfiles, and build and installation scripts. A Git archive that omits submodules or a script that only downloads dependencies is insufficient by itself.
-- Check [GPL sections 4–6](https://opensource.org/license/gpl-3-0) for other distribution methods and installation information for user products. Obtain separate permissions before distributing a proprietary combined build.
+Slint has separate terms. Run `python3 tools/prepare.py` locally or in CI. The script verifies the three pinned archives before applying [SlintTh edits](tools/sdk_edits.py) and generating widgets. Keep `build/sdk/` and `build/slint-source/` out of source releases and public build artifacts. See [NOTICE](NOTICE) for changes. Preserve upstream license notices and check the licenses of other dependencies.
+
+For an eligible closed-source desktop application using [Slint Royalty-Free 2.0](https://slint.dev/legal/royalty-free/):
+
+1. Ship Slint only as an integrated part of the application. Do not expose Slint APIs or distribute the SDK, bindings or compiler separately under these terms. Embedded systems are excluded.
+2. Include the standard `AboutSlint` widget on an About screen accessible from the top-level menu, as in [SlintTh Gallery](https://github.com/sasungeee/SlintTh-Gallery). Section 2 also permits a splash screen when there is no About screen, or a clearly visible official badge on a public webpage.
+3. Include the SlintTh BSD license and applicable third-party notices with the application. The theme does not insert attribution automatically.
+
+Local preparation does not grant additional rights. For other uses, check the [Slint license options](https://slint.dev/get-started). Choosing Slint’s GPLv3 option requires distributing the combined work under GPLv3 and complying with its source requirements.

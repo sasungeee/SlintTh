@@ -4,11 +4,11 @@ import hashlib
 import os
 from pathlib import Path
 import shutil
-import subprocess
 import tarfile
 import tempfile
 import urllib.request
 
+from sdk_edits import apply_edits
 from widgets import generate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,8 +37,8 @@ def unpack(name, cache, dest):
 
 
 def copy_notices(dest):
-    for name in ("LICENSE", "LICENSE-BSD-3-Clause", "NOTICE"):
-        shutil.copy2(ROOT / name, dest / name)
+    shutil.copy2(ROOT / "LICENSE", dest / "LICENSE-SlintTh")
+    shutil.copy2(ROOT / "NOTICE", dest / "NOTICE-SlintTh")
 
 
 def main():
@@ -56,7 +56,7 @@ def main():
         for name in HASHES:
             unpack(name, cache, sdk)
         shutil.copytree(ROOT / "runtime", sdk / "runtime", ignore=shutil.ignore_patterns("target"))
-        subprocess.run(["patch", "-s", "-p1", "-i", str(ROOT / "tools/sdk.patch")], cwd=sdk, check=True)
+        apply_edits(sdk)
         generate(sdk / "i-slint-compiler/widgets")
         copy_notices(sdk)
         sdk.rename(output)

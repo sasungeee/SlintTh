@@ -1,15 +1,15 @@
 SlintTh
 Copyright (c) 2026, SlintTh contributors
 
-SlintTh is distributed under the GNU General Public License version 3 only
-(GPL-3.0-only). You may modify and redistribute it under that license.
-There is no warranty to the extent permitted by law. See LICENSE.
-Earlier BSD-licensed code retains its notices in LICENSE-BSD-3-Clause.
+The original SlintTh code is licensed under BSD-3-Clause. Retain the
+copyright, conditions and disclaimer in the SlintTh license.
 
-Modified by SlintTh contributors, 2026-12-18
+Local SDK modifications by SlintTh contributors, 2026-12-18
 Slint 1.18.1, copyright SixtyFPS GmbH and other upstream contributors.
-SlintTh applies tools/sdk.patch to the compiler, interpreter and Rust API,
-adds a configuration runtime and generates themed variants of the Fluent
-and common widgets. Native binding builds also adapt the Slint source tree.
-These combined builds use Slint's GPL-3.0-only option. Original notices and
-third-party licenses in the upstream sources continue to apply.
+The preparation tools adapt the compiler, interpreter and Rust API, add a
+configuration runtime and generate themed Fluent and common widgets.
+Native binding builds also adapt the Slint source tree.
+
+Slint and third-party materials retain their own licenses and notices.
+See the LICENSES directories of the locally extracted crates. The SlintTh
+license does not grant rights to redistribute Slint or the prepared SDK.

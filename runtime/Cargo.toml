@@ -2,7 +2,7 @@
 name = "slintth-runtime"
 version = "0.1.0"
 edition = "2021"
-license = "GPL-3.0-only"
+license = "BSD-3-Clause"
 
 [lib]
 crate-type = ["rlib", "cdylib"]
