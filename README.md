@@ -105,6 +105,6 @@ python3 tools/config_reference.py --check
 
 ## Licensing and distribution
 
-SlintTh, including its runtime, tools and examples, is licensed under [GPL-3.0-only](LICENSE). The locally prepared SDK uses Slint 1.18.1 under its GPLv3 option. See [NOTICE](NOTICE) for the changes to Slint. Keep upstream notices and the [historical BSD terms](LICENSE-BSD-3-Clause) for earlier code.
+SlintTh, including its runtime, tools and examples, is licensed under [GPL-3.0-only](LICENSE). The locally prepared SDK uses Slint 1.18.1 under its GPLv3 option. See [NOTICE](NOTICE) for the changes to Slint. Preserve project and upstream notices.
 
 When distributing an application linked with the SlintTh runtime, provide the combined work under GPLv3. Include the license and applicable notices, mark changes and dates, and follow the source distribution requirements in sections 4–6. For binary downloads, offer the complete corresponding source alongside the binaries at no extra charge, including required dependencies, SDK sources, generators and build scripts. A preparation script alone does not contain those sources.
